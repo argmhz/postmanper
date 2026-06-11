@@ -1,0 +1,12 @@
+### 
+GET {{BASE_URL}}/health
+Accept: application/json
+
+###
+POST {{BASE_URL}}/users
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "name": "Ada"
+}

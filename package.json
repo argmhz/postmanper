@@ -1,0 +1,107 @@
+{
+  "name": "http-project-runner",
+  "displayName": "HTTP Project Runner",
+  "description": "Run .http files with project environments inside VS Code.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "files": [
+    "package.json",
+    "extension.js",
+    "README.md",
+    "media",
+    "src"
+  ],
+  "activationEvents": [
+    "onView:httpProjectRunner.files",
+    "onCommand:httpProjectRunner.runActiveRequest",
+    "onCommand:httpProjectRunner.selectEnvironment",
+    "onCommand:httpProjectRunner.manageEnvironments",
+    "onCommand:httpProjectRunner.refreshFiles",
+    "onCommand:httpProjectRunner.openSharedEnvironmentFile"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "httpProjectRunner.openHttpFile",
+        "title": "HTTP Project Runner: Open HTTP File"
+      },
+      {
+        "command": "httpProjectRunner.runActiveRequest",
+        "title": "HTTP Project Runner: Run Active Request"
+      },
+      {
+        "command": "httpProjectRunner.selectEnvironment",
+        "title": "HTTP Project Runner: Select Environment"
+      },
+      {
+        "command": "httpProjectRunner.manageEnvironments",
+        "title": "HTTP Project Runner: Manage Environments"
+      },
+      {
+        "command": "httpProjectRunner.refreshFiles",
+        "title": "HTTP Project Runner: Refresh HTTP Files"
+      },
+      {
+        "command": "httpProjectRunner.openSharedEnvironmentFile",
+        "title": "HTTP Project Runner: Open Shared Environment File"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "httpProjectRunner",
+          "title": "HTTP Runner",
+          "icon": "media/http.svg"
+        }
+      ]
+    },
+    "views": {
+      "httpProjectRunner": [
+        {
+          "id": "httpProjectRunner.files",
+          "name": "HTTP Files"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "httpProjectRunner.refreshFiles",
+          "when": "view == httpProjectRunner.files",
+          "group": "navigation"
+        },
+        {
+          "command": "httpProjectRunner.selectEnvironment",
+          "when": "view == httpProjectRunner.files",
+          "group": "navigation"
+        },
+        {
+          "command": "httpProjectRunner.manageEnvironments",
+          "when": "view == httpProjectRunner.files",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "httpProjectRunner.runActiveRequest",
+          "when": "resourceExtname == .http",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "node ./scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2"
+  }
+}
